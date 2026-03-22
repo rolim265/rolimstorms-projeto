@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RolimStorms - Serviços</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo-area">
+            <img src="img/logo.png" alt="RolimStorms Logo" class="logo-img">
+            <div class="logo-text">
+                RolimStorms <br>
+                <small>Inovação & Tecnologia</small>
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="moda.html" class="active">Moda</a></li>
+                <li><a href="serviços.html">Serviços</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="carreira.html">Carreiras</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO DA PÁGINA DE SERVIÇOS -->
+    <section class="hero hero-services">
+        <div class="hero-text">
+            <h1>Inovação que move o futuro.</h1>
+            <p>Desenvolvemos soluções inteligentes para acelerar seu crescimento digital.</p>
+        </div>
+
+        <img src="img/homes.png" alt="Tecnologia Futurista" class="hero-img" />
+    </section>
+
+    <!-- SEÇÃO DE SERVIÇOS -->
+    <section id="solucoes" class="services-section">
+
+        <h2 class="services-title">Nossos produtos</h2>
+
+        <div class="services-grid" id="produtos"></div>
+
+        <!-- <div class="services-grid">
+
+            <a href="#cheking " class="service-card" target="_blank">
+                <div class="service-img-box">
+                    <img class="ing service-img" src="img/blusa.png" alt="Blusa moletom">
+                </div>
+                <h3 class="service-title">Blusa moletom</h3>
+                <p class="service-desc">R$ 100,00</p>
+            </a>
+
+            <a href="#cheking " class="service-card" target="_blank">
+                <div class="service-img-box">
+                    <img class="ing service-img" src="img/blusa.png" alt="Blusa moletom">
+                </div>
+                <h3 class="service-title">Blusa moletom</h3>
+                <p class="service-desc">R$ 100,00</p>
+            </a>
+
+            <a href="#cheking " class="service-card" target="_blank">
+                <div class="service-img-box">
+                    <img class="ing service-img" src="img/blusa.png" alt="Blusa moletom">
+                </div>
+                <h3 class="service-title">Blusa moletom</h3>
+                <p class="service-desc">R$ 100,00</p>
+            </a>
+
+                        <a href="#cheking " class="service-card" target="_blank">
+                <div class="service-img-box">
+                    <img class="ing service-img" src="img/blusa.png" alt="Blusa moletom">
+                </div>
+                <h3 class="service-title">Blusa moletom</h3>
+                <p class="service-desc">R$ 100,00</p>
+            </a>
+
+            <a href="#cheking " class="service-card" target="_blank">
+                <div class="service-img-box">
+                    <img class="ing service-img" src="img/blusa.png" alt="Blusa moletom">
+                </div>
+                <h3 class="service-title">Blusa moletom</h3>
+                <p class="service-desc">R$ 100,00</p>
+            </a>
+
+            <a href="#cheking " class="service-card" target="_blank">
+                <div class="service-img-box">
+                    <img class="ing service-img" src="img/blusa.png" alt="Blusa moletom">
+                </div>
+                <h3 class="service-title">Blusa moletom</h3>
+                <p class="service-desc">R$ 100,00</p>
+            </a>
+
+        </div> -->
+    </section>
+
+
+    <section class="cta-section">
+
+    </section>
+
+    <footer class="footer">
+        <div class="social">
+            <img src="img/instagram.png">
+        </div>
+
+        <p class="footer-links">
+            <a href="#">Política de Privacidade</a> •
+            <a href="#">Termos de Uso</a>
+        </p>
+    </footer>
+
+    <script>
+        fetch("api/produtos.php")
+            .then(res => res.json())
+            .then(produtos => {
+                const container = document.getElementById("produtos");
+
+                produtos.forEach(produto => {
+                    container.innerHTML += `
+                <a href="produto.php?id=${produto.id}" class="service-card">
+                    <div class="service-img-box">
+                        <img class="service-img" src="${produto.imagem1}" alt="${produto.nome}">
+                    </div>
+                    <h3 class="service-title">${produto.nome}</h3>
+                    <p class="service-desc">R$ ${Number(produto.valor).toFixed(2)}</p>
+                </a>
+            `;
+                });
+            })
+            .catch(err => console.error(err));
+    </script>
+
+</body>
+
+</html>

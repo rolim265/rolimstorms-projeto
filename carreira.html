@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RolimStorms - Home</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #0d0d0d;
+            color: white;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            padding: 20px 60px;
+            background: #111;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 55px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #d4d4d4;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #a269ff;
+        }
+
+        /* HERO */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 60px;
+            gap: 40px;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            max-width: 450px;
+        }
+
+        .hero-text p {
+            margin: 20px 0;
+            color: #ccc;
+        }
+
+        .hero-img {
+            width: 45%;
+            border-radius: 10px;
+        }
+
+        /* BOTÕES */
+        .btn {
+            background: #a269ff;
+            padding: 14px 30px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn.small {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* CARDS / CARREIRAS */
+        .main-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            padding: 50px 40px;
+            background: #111;
+        }
+
+        .info-block {
+            background: #1a1a1a;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .info-block:hover {
+            transform: translateY(-6px);
+            border-color: #a269ff;
+            box-shadow: 0 10px 30px rgba(162, 105, 255, 0.15);
+        }
+
+        .card-img {
+            width: 60px;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .info-block h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .info-block p {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 40px;
+            text-align: center;
+            background: #0e0e0e;
+        }
+
+        .footer-links a {
+            color: #b5b5b5;
+            text-decoration: none;
+        }
+
+        .social img {
+            width: 30px;
+            margin: 0 10px;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 50px 20px;
+            }
+
+            .hero-text h1 {
+                font-size: 34px;
+            }
+
+            .hero-img {
+                width: 100%;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .main-section {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .main-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .main-section {
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        a .info-block {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo-area">
+            <img src="img/logo.png" class="logo-img" alt="Logo">
+            <div>
+                RolimStorms<br><small>Inovação & Tecnologia</small>
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                 <li><a href="moda.html">Moda</a></li>
+                <li><a href="serviços.html">Serviços</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="carreira.html" class="active">Carreiras</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Inovação que impulsiona negócios</h1>
+            <p>Conectamos tecnologia, estratégia e design para criar soluções digitais modernas.</p>
+            <div class="btn-group">
+                <a href="serviços.html" class="btn">Nossos Serviços</a>
+
+            </div>
+        </div>
+        <img src="img/equipe.png" class="hero-img" alt="Equipe">
+    </section>
+
+    <section class="main-section" id="carreiras">
+        <a
+            href="https://wa.me/5511930857242?text=Ol%C3%A1!%20Tenho%20interesse%20em%20trabalhar%20com%20a%20RolimStorms%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20oportunidades%20dispon%C3%ADveis.">
+            <div class="info-block">
+                <h2>Daily Work</h2>
+                <img src="img/dailywork.png" class="card-img" alt="Daily">
+                <p>Projetos contínuos com aprendizado e crescimento profissional.</p>
+            </div>
+        </a>
+
+        <a
+            href="https://wa.me/5511930857242?text=Ol%C3%A1!%20Tenho%20interesse%20em%20trabalhar%20com%20a%20RolimStorms%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20oportunidades%20dispon%C3%ADveis.">
+            <div class="info-block">
+                <h2>Ganhe por Comissão</h2>
+                <img src="img/comissao.png" class="card-img" alt="Comissão">
+                <p>Receba comissões por cada negócio fechado ou indicação.</p>
+            </div>
+        </a>
+    </section>
+
+    <footer class="footer">
+        <div class="social">
+            <img src="img/instagram.png">
+        </div>
+
+        <p class="footer-links">
+            <a href="#">Política de Privacidade</a> •
+            <a href="#">Termos de Uso</a>
+        </p>
+    </footer>
+
+</body>
+
+</html>

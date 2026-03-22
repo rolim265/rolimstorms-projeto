@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | RolimStorms</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo-area">
+        <img src="img/logo.png" class="logo-img">
+        <div class="logo-text">
+            RolimStorms <br>
+            <small>Inovação & Tecnologia</small>
+        </div>
+    </div>
+</header>
+
+<section class="checkout-section">
+
+    <h2 class="checkout-title">Finalizar Pedido</h2>
+
+    <div class="checkout-container">
+
+        <form class="checkout-form" id="checkoutForm">
+
+            <h3>Dados do Cliente</h3>
+            <input id="nome" type="text" placeholder="Nome completo" required>
+            <input id="email" type="email" placeholder="E-mail" required>
+            <input id="cpf" type="text" placeholder="CPF" required>
+
+            <h3>Endereço</h3>
+            <input id="cep" type="text" placeholder="CEP" required>
+            <input id="rua" type="text" placeholder="Rua" required>
+            <input id="numero" type="text" placeholder="Número" required>
+            <input id="bairro" type="text" placeholder="Bairro" required>
+            <input id="cidade" type="text" placeholder="Cidade" required>
+            <input id="estado" type="text" placeholder="Estado" required>
+
+            <button type="submit" class="btn">Ir para Pagamento</button>
+        </form>
+
+        <div class="checkout-summary">
+            <h3>Resumo do Pedido</h3>
+            <div id="resumo"></div>
+            <h2 id="total"></h2>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+const resumo = document.getElementById("resumo");
+let total = 0;
+
+if (carrinho.length === 0) {
+    resumo.innerHTML = "<p>Carrinho vazio</p>";
+} else {
+    carrinho.forEach(p => {
+        total += p.valor * p.qtd;
+        resumo.innerHTML += `<p>${p.nome} (${p.tamanho}) x${p.qtd}</p>`;
+    });
+}
+
+document.getElementById("total").innerText =
+    "Total: R$ " + total.toFixed(2);
+
+document.getElementById("checkoutForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const pedido = {
+        nome: nome.value,
+        email: email.value,
+        cpf: cpf.value,
+        endereco: `${rua.value}, ${numero.value} - ${bairro.value}, ${cidade.value}/${estado.value}`,
+        total: total,
+        itens: carrinho
+    };
+
+    fetch("api/pedido.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(pedido)
+    })
+    .then(res => res.json())
+    .then(res => {
+        if (!res.sucesso) {
+            alert("Erro ao criar pedido");
+            return;
+        }
+
+        fetch("api/criar_checkout.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                pedido_id: res.pedido_id,
+                total: total
+            })
+        })
+        .then(r => r.json())
+        .then(mp => {
+            window.location.href = mp.link;
+        });
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Carrinho | RolimStorms</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo-area">
+            <img src="img/logo.png" class="logo-img">
+            <div class="logo-text">
+                RolimStorms <br>
+                <small>Inovação & Tecnologia</small>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="moda.html" >Moda</a></li>
+                <li><a href="carrinho.html" class="active">Carrinho</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="cart-section">
+        <h2 class="cart-title">Seu Carrinho</h2>
+
+        <div class="cart-container" id="lista-carrinho"></div>
+
+        <div class="cart-summary">
+            <h2 id="total"></h2>
+            <a href="checkout.html" class="btn">Finalizar compra</a>
+        </div>
+    </section>
+
+
+    <script>
+        let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+        const lista = document.getElementById("lista-carrinho");
+        let total = 0;
+
+        function renderCarrinho() {
+            lista.innerHTML = "";
+            total = 0;
+
+            carrinho.forEach((p, index) => {
+                total += p.valor * p.qtd;
+
+                lista.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-img">
+                            <img src="${p.imagem}">
+                        </div>
+
+                        <div class="cart-info">
+                            <h3>${p.nome}</h3>
+                            <p>Tamanho: <strong>${p.tamanho}</strong></p>
+                            <p>Preço: R$ ${p.valor}</p>
+                            <p>Qtd: ${p.qtd}</p>
+
+                            <div class="cart-actions">
+                                <button onclick="alterarQtd(${index}, 1)">+</button>
+                                <button onclick="alterarQtd(${index}, -1)">-</button>
+                                <button class="remove" onclick="remover(${index})">Remover</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+            });
+
+            document.getElementById("total").innerText =
+                "Total: R$ " + total.toFixed(2);
+
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+        }
+
+        function alterarQtd(index, valor) {
+            carrinho[index].qtd += valor;
+
+            if (carrinho[index].qtd <= 0) {
+                carrinho.splice(index, 1);
+            }
+
+            renderCarrinho();
+        }
+
+        function remover(index) {
+            carrinho.splice(index, 1);
+            renderCarrinho();
+        }
+
+        renderCarrinho();
+    </script>
+
+</body>
+
+</html>
